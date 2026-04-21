@@ -1,0 +1,287 @@
+
+====================================================================
+SMART TRAFFIC MANAGEMENT SYSTEM - INSTALLATION GUIDE
+====================================================================
+
+QUICK START (5 MINUTES)
+-----------------------
+
+1. INSTALL XAMPP/WAMP
+   Download from:
+   - XAMPP: https://www.apachefriends.org/
+   - WAMP: https://www.wampserver.com/
+
+2. PLACE PROJECT FILES
+   - XAMPP: Copy to C:\xampp\htdocs\traffic-management
+   - WAMP: Copy to C:\wamp64\www\traffic-management
+   - Linux: /var/www/html/traffic-management
+
+3. CREATE DATABASE
+   Option A - Using phpMyAdmin:
+   - Open http://localhost/phpmyadmin
+   - Click "New" to create database
+   - Name it: traffic_management
+   - Click "Import" tab
+   - Choose file: database.sql
+   - Click "Go"
+
+   Option B - Using MySQL Command Line:
+   mysql -u root -p
+   CREATE DATABASE traffic_management;
+   USE traffic_management;
+   SOURCE /path/to/database.sql;
+   EXIT;
+
+4. CONFIGURE DATABASE
+   Edit config.php:
+   - Open config.php in text editor
+   - Update these lines if needed:
+     define('DB_HOST', 'localhost');
+     define('DB_USER', 'root');
+     define('DB_PASS', '');  // Your MySQL password
+     define('DB_NAME', 'traffic_management');
+
+5. START SERVICES
+   XAMPP:
+   - Open XAMPP Control Panel
+   - Click "Start" for Apache
+   - Click "Start" for MySQL
+
+   WAMP:
+   - Launch WAMP
+   - Wait for icon to turn green
+   - Click "Put Online"
+
+6. ACCESS SYSTEM
+   Open browser and go to:
+   http://localhost/traffic-management
+
+   DEFAULT LOGIN:
+   Username: admin
+   Password: admin123
+
+====================================================================
+
+DETAILED INSTALLATION STEPS
+----------------------------
+
+STEP 1: SYSTEM REQUIREMENTS
+- PHP 7.4 or higher
+- MySQL 5.7 or higher
+- Apache 2.4 or higher
+- 100 MB free disk space
+- Web browser (Chrome, Firefox, Edge, Safari)
+
+STEP 2: DOWNLOAD & EXTRACT
+- Extract the traffic-management folder
+- Ensure all files are intact:
+  ✓ config.php
+  ✓ database.sql
+  ✓ login.php
+  ✓ dashboard.php
+  ✓ css/ folder
+  ✓ js/ folder
+  ✓ api/ folder
+  ✓ includes/ folder
+
+STEP 3: SET UP WEB SERVER
+For XAMPP:
+1. Install XAMPP from apachefriends.org
+2. Run XAMPP Control Panel
+3. Start Apache and MySQL modules
+4. Copy project to C:\xampp\htdocs\
+
+For WAMP:
+1. Install WAMP from wampserver.com
+2. Launch WAMP
+3. Wait for icon to turn green
+4. Copy project to C:\wamp64\www\
+
+For Linux (Ubuntu/Debian):
+sudo apt-get install apache2 php mysql-server
+sudo apt-get install php-mysql
+sudo service apache2 start
+sudo service mysql start
+sudo cp -r traffic-management /var/www/html/
+
+STEP 4: CREATE DATABASE
+1. Open phpMyAdmin: http://localhost/phpmyadmin
+2. Click "New" in left sidebar
+3. Database name: traffic_management
+4. Collation: utf8mb4_general_ci
+5. Click "Create"
+6. Select the database
+7. Click "Import" tab
+8. Choose file: database.sql from project folder
+9. Scroll down and click "Go"
+10. Wait for success message
+
+STEP 5: CONFIGURE APPLICATION
+1. Open config.php in text editor
+2. Verify/Update database settings:
+
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'root');           // Your MySQL username
+   define('DB_PASS', '');               // Your MySQL password
+   define('DB_NAME', 'traffic_management');
+
+3. Update site URL if needed:
+   define('SITE_URL', 'http://localhost/traffic-management');
+
+4. Save the file
+
+STEP 6: SET PERMISSIONS (Linux/Mac only)
+chmod -R 755 /var/www/html/traffic-management
+chown -R www-data:www-data /var/www/html/traffic-management
+
+STEP 7: TEST INSTALLATION
+1. Open browser
+2. Navigate to: http://localhost/traffic-management
+3. You should see login page
+4. Enter credentials:
+   Username: admin
+   Password: admin123
+5. Click "Sign In"
+6. You should see the dashboard
+
+====================================================================
+
+TROUBLESHOOTING
+---------------
+
+PROBLEM: "Cannot connect to database"
+SOLUTION:
+- Verify MySQL is running
+- Check database credentials in config.php
+- Ensure database 'traffic_management' exists
+- Test MySQL connection: mysql -u root -p
+
+PROBLEM: "Page not found" or 404 error
+SOLUTION:
+- Check project is in correct directory
+- Verify Apache is running
+- Check URL: http://localhost/traffic-management
+- Ensure .htaccess is enabled (check httpd.conf)
+
+PROBLEM: Blank white page
+SOLUTION:
+- Enable error display in config.php:
+  ini_set('display_errors', 1);
+  error_reporting(E_ALL);
+- Check Apache error log:
+  XAMPP: C:\xampp\apache\logs\error.log
+  WAMP: C:\wamp64\logs\apache_error.log
+  Linux: /var/log/apache2/error.log
+
+PROBLEM: Login not working
+SOLUTION:
+- Clear browser cache and cookies
+- Try different browser
+- Check users table has data:
+  SELECT * FROM users;
+- Reset admin password in database
+
+PROBLEM: CSS/JS not loading
+SOLUTION:
+- Hard refresh browser: Ctrl+F5 (Cmd+Shift+R on Mac)
+- Check file paths in HTML files
+- Verify files exist in css/ and js/ folders
+- Check browser console for errors (F12)
+
+PROBLEM: "Session error"
+SOLUTION:
+- Check PHP session directory is writable
+- Clear browser cookies
+- Restart Apache
+- Check session.save_path in php.ini
+
+====================================================================
+
+POST-INSTALLATION STEPS
+-----------------------
+
+1. CHANGE DEFAULT PASSWORD
+   - Login as admin
+   - Go to Settings (when implemented)
+   - Or update directly in database:
+     UPDATE users SET password = '$2y$10$YOUR_NEW_HASH' WHERE username = 'admin';
+
+2. CREATE ADDITIONAL USERS
+   - Use admin panel (when implemented)
+   - Or insert into database:
+     INSERT INTO users (username, password, full_name, email, role)
+     VALUES ('operator1', '$2y$10$...', 'Operator Name', 'email@example.com', 'operator');
+
+3. CONFIGURE INTERSECTIONS
+   - Add your actual intersection data
+   - Update coordinates to match your area
+   - Configure traffic sensors
+
+4. BACKUP DATABASE
+   mysqldump -u root -p traffic_management > backup.sql
+
+5. SECURITY CHECKLIST
+   ✓ Change default admin password
+   ✓ Use strong database password
+   ✓ Enable HTTPS (for production)
+   ✓ Set proper file permissions
+   ✓ Disable PHP error display
+   ✓ Keep software updated
+
+====================================================================
+
+UPDATING THE SYSTEM
+-------------------
+
+1. Backup database first
+2. Backup current files
+3. Replace PHP files with new versions
+4. Run any new SQL migrations
+5. Clear cache and test
+
+====================================================================
+
+ADDITIONAL RESOURCES
+--------------------
+
+Project Structure:
+- /api/           - REST API endpoints
+- /css/           - Stylesheets
+- /js/            - JavaScript files
+- /includes/      - PHP includes (header, sidebar)
+- config.php      - Configuration
+- database.sql    - Database schema
+
+Key Files:
+- login.php       - Login page
+- dashboard.php   - Main dashboard
+- intersections.php - Manage intersections
+- incidents.php   - View/manage incidents
+
+Default URLs:
+- Dashboard: http://localhost/traffic-management/dashboard.php
+- Login: http://localhost/traffic-management/login.php
+- Logout: http://localhost/traffic-management/logout.php
+
+====================================================================
+
+SUPPORT
+-------
+
+For issues not covered in this guide:
+1. Check README.md for detailed documentation
+2. Review code comments in PHP files
+3. Check browser console for JavaScript errors (F12)
+4. Check Apache/PHP error logs
+5. Verify database structure matches schema
+
+====================================================================
+
+VERSION INFORMATION
+-------------------
+Version: 1.0.0
+Last Updated: December 2025
+PHP Version Required: 7.4+
+MySQL Version Required: 5.7+
+
+====================================================================
